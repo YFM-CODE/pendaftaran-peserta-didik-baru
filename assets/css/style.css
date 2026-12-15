@@ -1,0 +1,837 @@
+/* ============================================================
+   SMK PGRI 2 Ponorogo - Portal PPDB
+   Gaya Visual: Modern Academic Oxford Blue + Ritme Asimetris Melengkung
+   Arsitektur CSS: BEM di atas Bootstrap 5 Lokal (100% Offline-First)
+   ============================================================ */
+
+:root {
+    --ox-navy: #002147;
+    --ox-navy-deep: #001630;
+    --ox-navy-soft: #0e3562;
+    --ox-accent: #1d5fa7;
+    --ox-teal: #0f6b75;
+    --ox-canvas: #f5f6f8;
+    --ox-stone: #efeee9;
+    --ox-white: #ffffff;
+    --ox-border: #e3e5ea;
+    --ox-input-border: #cfd4dc;
+    --ox-text: #1c2430;
+    --ox-muted: #5a6575;
+    --ox-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    --ox-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ppdb-body {
+    background-color: var(--ox-canvas);
+    color: var(--ox-text);
+    font-family: var(--ox-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ppdb-serif {
+    font-family: var(--ox-serif);
+    font-weight: 400;
+}
+
+.ppdb-skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--ox-navy-deep);
+    color: var(--ox-white);
+    text-decoration: none;
+}
+
+/* ============================================================
+   1. OXFORD SIGNATURE TWO-TIER NAVBAR (ox.ac.uk style)
+   ============================================================ */
+.ox-header {
+    background-color: var(--ox-navy);
+    color: var(--ox-white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ox-header__shell {
+    display: flex;
+    align-items: stretch;
+}
+
+.ox-header__crest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 6.4rem;
+    padding: 0.7rem 0.5rem;
+    margin: 0.45rem 1.75rem 0.45rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: var(--ox-white);
+    text-decoration: none;
+    text-align: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ox-header__crest:hover {
+    border-color: var(--ox-white);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--ox-white);
+}
+
+.ox-header__crest-top,
+.ox-header__crest-bottom {
+    font-family: var(--ox-serif);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    line-height: 1.15;
+}
+
+.ox-header__right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.55rem 0 0.75rem;
+}
+
+.ox-header__utility {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.72);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 0.55rem;
+}
+
+.ox-header__utility-link {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+}
+
+.ox-header__utility-link:hover {
+    color: var(--ox-white);
+    text-decoration: underline;
+}
+
+.ox-header__utility-sep {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+.ox-header__utility-meta {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.ox-header__mobile-title {
+    font-family: var(--ox-serif);
+    font-size: 1.05rem;
+    color: var(--ox-white);
+    text-decoration: none;
+}
+
+.ox-header__menu-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ox-header__menu-link:hover,
+.ox-header__menu-link--active {
+    color: var(--ox-white);
+    border-bottom-color: var(--ox-white);
+}
+
+.ox-header__cta {
+    color: var(--ox-white);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ox-header__cta:hover {
+    background-color: var(--ox-white);
+    border-color: var(--ox-white);
+    color: var(--ox-navy);
+}
+
+@media (max-width: 991.98px) {
+    .ox-header__crest {
+        width: 4.5rem;
+        padding: 0.4rem 0.25rem;
+        margin-right: 0.85rem;
+    }
+
+    .ox-header__crest-top,
+    .ox-header__crest-bottom {
+        display: none;
+    }
+
+    .ox-header__right {
+        justify-content: center;
+    }
+}
+
+/* ============================================================
+   2. HERO SECTION (Oxford Blue + Logo Transparan di Belakang)
+   ============================================================ */
+.ox-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ox-navy-deep) 0%, var(--ox-navy) 58%, #103b6b 100%);
+    color: var(--ox-white);
+    padding: 5.25rem 0 5.5rem;
+}
+
+.ox-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+.ox-hero__watermark {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22rem;
+    max-width: 42vw;
+    color: var(--ox-white);
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ox-hero__watermark svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .ox-hero__watermark {
+        right: -2rem;
+        width: 16rem;
+        opacity: 0.06;
+    }
+}
+
+.ox-hero__pill {
+    display: inline-block;
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 1.25rem;
+}
+
+.ox-hero__title {
+    font-family: var(--ox-serif);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.3vw, 3.45rem);
+    line-height: 1.15;
+    margin-bottom: 1.15rem;
+}
+
+.ox-hero__lead {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 40rem;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.ox-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.8rem 1.6rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.ox-btn--white {
+    background-color: var(--ox-white);
+    color: var(--ox-navy);
+    border: 1px solid var(--ox-white);
+}
+
+.ox-btn--white:hover {
+    background-color: var(--ox-stone);
+    color: var(--ox-navy-deep);
+    transform: translateY(-1px);
+}
+
+.ox-btn--ghost-light {
+    background-color: transparent;
+    color: var(--ox-white);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.ox-btn--ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--ox-white);
+    color: var(--ox-white);
+}
+
+.ox-btn--navy {
+    background-color: var(--ox-navy);
+    color: var(--ox-white);
+    border: 1px solid var(--ox-navy);
+}
+
+.ox-btn--navy:hover,
+.ox-btn--navy:focus {
+    background-color: var(--ox-navy-soft);
+    border-color: var(--ox-navy-soft);
+    color: var(--ox-white);
+    transform: translateY(-1px);
+}
+
+.ox-btn--outline-navy {
+    background-color: transparent;
+    color: var(--ox-navy);
+    border: 1px solid var(--ox-input-border);
+}
+
+.ox-btn--outline-navy:hover {
+    border-color: var(--ox-navy);
+    background-color: var(--ox-navy);
+    color: var(--ox-white);
+}
+
+/* ============================================================
+   2B. LIVE STATS STRIP (Data Real-Time dari MySQL)
+   ============================================================ */
+.ox-stats-bar {
+    background-color: var(--ox-white);
+    border-bottom: 1px solid var(--ox-border);
+    padding: 1.35rem 0;
+}
+
+.ox-stats-bar__item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+}
+
+.ox-stats-bar__value {
+    font-family: var(--ox-serif);
+    font-size: 1.7rem;
+    color: var(--ox-navy);
+    line-height: 1;
+}
+
+.ox-stats-bar__label {
+    font-size: 0.84rem;
+    color: var(--ox-muted);
+    font-weight: 500;
+}
+
+.ox-stats-bar__link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ox-navy);
+    text-decoration: none;
+}
+
+.ox-stats-bar__link:hover {
+    color: var(--ox-accent);
+    text-decoration: underline;
+}
+
+/* ============================================================
+   3. SECTIONS: CONTRASTING ROUNDED JURUSAN + OPEN FLOWING STEPS
+   ============================================================ */
+.ox-section {
+    padding: 4.5rem 0;
+}
+
+.ox-section--white {
+    background-color: var(--ox-white);
+}
+
+.ox-section__eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ox-accent);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.ox-section__title {
+    font-family: var(--ox-serif);
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+    color: var(--ox-navy);
+    margin-bottom: 0.5rem;
+}
+
+/* Contrasting Large Rounded Program Blocks (Dark RPL vs Light TKJ -> tidak monoton!) */
+.ox-program-card {
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ox-program-card:hover {
+    transform: translateY(-3px);
+}
+
+.ox-program-card--dark {
+    background: linear-gradient(155deg, var(--ox-navy) 0%, #0b3463 100%);
+    color: var(--ox-white);
+    box-shadow: 0 14px 32px rgba(0, 33, 71, 0.16);
+}
+
+.ox-program-card--light {
+    background-color: var(--ox-white);
+    color: var(--ox-text);
+    border: 1px solid var(--ox-border);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+.ox-program-card__tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+}
+
+.ox-program-card--dark .ox-program-card__tag {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--ox-white);
+}
+
+.ox-program-card--light .ox-program-card__tag {
+    background-color: #e6f2f4;
+    color: var(--ox-teal);
+}
+
+.ox-program-card__title {
+    font-family: var(--ox-serif);
+    font-size: 1.6rem;
+    margin-bottom: 0.85rem;
+}
+
+.ox-program-card--light .ox-program-card__title {
+    color: var(--ox-navy);
+}
+
+.ox-program-card__desc {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+.ox-program-card--dark .ox-program-card__desc,
+.ox-program-card--dark .ox-program-card__list {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.ox-program-card--light .ox-program-card__desc {
+    color: var(--ox-muted);
+}
+
+.ox-program-card__list {
+    padding-left: 1.15rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+
+.ox-program-card__list li {
+    margin-bottom: 0.4rem;
+}
+
+.ox-program-card__cta {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ox-program-card--dark .ox-program-card__cta {
+    color: var(--ox-white);
+}
+
+.ox-program-card--dark .ox-program-card__cta:hover {
+    text-decoration: underline;
+}
+
+.ox-program-card--light .ox-program-card__cta {
+    color: var(--ox-navy);
+}
+
+.ox-program-card--light .ox-program-card__cta:hover {
+    color: var(--ox-accent);
+    text-decoration: underline;
+}
+
+/* Open Flowing Steps (Clean Top Rule + Editorial Label, No Circles!) */
+.ox-flow-step {
+    border-top: 2px solid var(--ox-border);
+    padding-top: 1.25rem;
+    height: 100%;
+    transition: border-top-color 0.2s ease;
+}
+
+.ox-flow-step:hover {
+    border-top-color: var(--ox-navy);
+}
+
+.ox-flow-step__label {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ox-accent);
+    margin-bottom: 0.6rem;
+}
+
+.ox-flow-step__title {
+    font-family: var(--ox-serif);
+    font-size: 1.22rem;
+    color: var(--ox-navy);
+    margin-bottom: 0.5rem;
+}
+
+.ox-flow-step__desc {
+    font-size: 0.92rem;
+    color: var(--ox-muted);
+    margin-bottom: 0;
+}
+
+/* Bottom Rounded Callout Banner */
+.ox-cta-banner {
+    background-color: var(--ox-stone);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+}
+
+/* ============================================================
+   4. PAGE HEADER, FORMULIR (2-Column Asymmetric) & HASIL
+   ============================================================ */
+.ox-page-banner {
+    background: linear-gradient(135deg, var(--ox-navy-deep) 0%, var(--ox-navy) 100%);
+    color: var(--ox-white);
+    padding: 2.75rem 0 2.5rem;
+}
+
+.ox-breadcrumb {
+    font-size: 0.82rem;
+    margin-bottom: 0.65rem;
+}
+
+.ox-breadcrumb a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+}
+
+.ox-breadcrumb a:hover {
+    color: var(--ox-white);
+    text-decoration: underline;
+}
+
+.ox-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.ox-breadcrumb .active {
+    color: var(--ox-white);
+}
+
+.ox-page-banner__title {
+    font-family: var(--ox-serif);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin-bottom: 0.4rem;
+}
+
+.ox-page-banner__sub {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* Large Rounded Form Surface */
+.ox-form-surface {
+    background-color: var(--ox-white);
+    border: 1px solid var(--ox-border);
+    border-radius: 1.15rem;
+    padding: 2.25rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 575.98px) {
+    .ox-form-surface {
+        padding: 1.4rem;
+    }
+}
+
+.ox-form-group-title {
+    font-family: var(--ox-serif);
+    font-size: 1.22rem;
+    color: var(--ox-navy);
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--ox-border);
+    margin-bottom: 1.5rem;
+}
+
+.ox-form-surface .form-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ox-navy);
+}
+
+.ox-form-surface .form-control,
+.ox-form-surface .form-select {
+    border-radius: 0.6rem;
+    border: 1px solid var(--ox-input-border);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.94rem;
+}
+
+.ox-form-surface .form-control:focus,
+.ox-form-surface .form-select:focus {
+    border-color: var(--ox-navy);
+    box-shadow: 0 0 0 0.18rem rgba(0, 33, 71, 0.12);
+}
+
+.ox-form-surface .form-check-input:checked {
+    background-color: var(--ox-navy);
+    border-color: var(--ox-navy);
+}
+
+/* Sticky Sidebar Guide on Form Page */
+.ox-guide-panel {
+    background-color: var(--ox-stone);
+    border-radius: 1.15rem;
+    padding: 1.75rem;
+}
+
+.ox-guide-panel--sticky {
+    position: sticky;
+    top: 5.75rem;
+}
+
+.ox-guide-panel__title {
+    font-family: var(--ox-serif);
+    font-size: 1.15rem;
+    color: var(--ox-navy);
+    margin-bottom: 1rem;
+}
+
+.ox-guide-panel__list {
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--ox-muted);
+    margin-bottom: 0;
+}
+
+.ox-guide-panel__list li {
+    margin-bottom: 0.6rem;
+}
+
+.ppdb-form-card__fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.ppdb-form-card__legend {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ox-navy);
+    float: none;
+    width: auto;
+    margin-bottom: 0.5rem;
+}
+
+.ppdb-counter-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.3em 0.7em;
+}
+
+.ppdb-jurusan-preview {
+    border-radius: 0.85rem;
+    border-left: 4px solid var(--ox-navy);
+    background-color: var(--ox-stone);
+    color: var(--ox-navy);
+    padding: 1rem 1.25rem;
+}
+
+.ppdb-jurusan-preview--tkj {
+    border-left-color: var(--ox-teal);
+    background-color: #ecf6f7;
+    color: #0b4a52;
+}
+
+/* Modal & Summary Tables */
+.ox-modal .modal-content {
+    border-radius: 1rem;
+    border: 0;
+    overflow: hidden;
+}
+
+.ox-modal__header {
+    background-color: var(--ox-navy);
+    color: var(--ox-white);
+    padding: 1.25rem 1.5rem;
+}
+
+.ppdb-summary-table th {
+    width: 35%;
+    background-color: var(--ox-canvas);
+    color: var(--ox-navy);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.ppdb-summary-table td {
+    font-size: 0.94rem;
+}
+
+/* Result Card */
+.ox-receipt {
+    background-color: var(--ox-white);
+    border: 1px solid var(--ox-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 33, 71, 0.07);
+}
+
+.ox-receipt__banner {
+    background: linear-gradient(135deg, var(--ox-navy-deep) 0%, var(--ox-navy) 100%);
+    color: var(--ox-white);
+    padding: 2.25rem 2.5rem;
+}
+
+.ox-receipt__body {
+    padding: 2.25rem 2.5rem;
+}
+
+.ox-receipt__kicker {
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* ============================================================
+   5. FOOTER
+   ============================================================ */
+.ox-footer {
+    background-color: var(--ox-navy);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ox-footer__heading {
+    font-family: var(--ox-serif);
+    font-size: 1rem;
+    color: var(--ox-white);
+    margin-bottom: 0.8rem;
+}
+
+.ox-footer__link {
+    color: rgba(255, 255, 255, 0.74);
+    text-decoration: none;
+    font-size: 0.86rem;
+}
+
+.ox-footer__link:hover {
+    color: var(--ox-white);
+    text-decoration: underline;
+}
+
+.ox-footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* Progress Bar & Data Table */
+.ox-progress {
+    height: 0.45rem;
+    border-radius: 999px;
+    background-color: var(--ox-stone);
+}
+
+.ox-progress__bar {
+    width: 0%;
+    background-color: var(--ox-navy);
+    transition: width 0.25s ease;
+}
+
+.ox-data-table thead th {
+    background-color: var(--ox-canvas);
+    color: var(--ox-navy);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--ox-border);
+}
+
+.ox-print-only {
+    display: none;
+}
+
+@media print {
+    .ox-header,
+    .ox-footer,
+    .ox-page-banner,
+    .ppdb-no-print {
+        display: none !important;
+    }
+
+    .ox-print-only {
+        display: block !important;
+    }
+
+    .ppdb-body {
+        background-color: #ffffff !important;
+    }
+
+    .ox-receipt {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+    }
+
+    .ox-receipt__banner {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+    }
+}
